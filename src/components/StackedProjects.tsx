@@ -3,6 +3,7 @@ import { ExternalLink, Sparkles, Layers, ChevronLeft, ChevronRight, Maximize2, X
 import { projectsData } from '../data/portfolioData';
 import { Project } from '../data/types';
 import { GithubIcon } from './Icons';
+import { playCardFlipSound, playClickSound } from '../utils/audio';
 
 export const StackedProjects: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -12,10 +13,12 @@ export const StackedProjects: React.FC = () => {
   const total = projectsData.length;
 
   const handleNext = () => {
+    playCardFlipSound();
     setCurrentIndex((prev) => (prev + 1) % total);
   };
 
   const handlePrev = () => {
+    playCardFlipSound();
     setCurrentIndex((prev) => (prev - 1 + total) % total);
   };
 
@@ -45,7 +48,10 @@ export const StackedProjects: React.FC = () => {
         <div className="flex items-center gap-3">
           <div className="p-1.5 bg-[#0c0b16] border-2 border-[#3B3663] shadow-neo-indigo flex items-center gap-1">
             <button
-              onClick={() => setViewMode('deck')}
+              onClick={() => {
+                playClickSound();
+                setViewMode('deck');
+              }}
               className={`neo-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold uppercase transition-all ${
                 viewMode === 'deck'
                   ? 'bg-[#9810FA] text-black border-2 border-white shadow-neo-white font-black'
@@ -56,7 +62,10 @@ export const StackedProjects: React.FC = () => {
               <span>Deck View</span>
             </button>
             <button
-              onClick={() => setViewMode('grid')}
+              onClick={() => {
+                playClickSound();
+                setViewMode('grid');
+              }}
               className={`neo-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold uppercase transition-all ${
                 viewMode === 'grid'
                   ? 'bg-[#9810FA] text-black border-2 border-white shadow-neo-white font-black'
@@ -73,14 +82,16 @@ export const StackedProjects: React.FC = () => {
               <button
                 onClick={handlePrev}
                 className="neo-btn w-10 h-10 bg-[#1E1A4D] hover:bg-[#2e2868] text-white flex items-center justify-center border-2 border-[#3B3663] shadow-neo-indigo font-bold"
-                aria-label="Previous card"
+                aria-label="Previous card (or press Left Arrow / K)"
+                title="Previous (K / ←)"
               >
                 <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
               </button>
               <button
                 onClick={handleNext}
                 className="neo-btn w-10 h-10 bg-[#9810FA] hover:bg-[#B04BFF] text-black flex items-center justify-center border-2 border-white shadow-neo-white font-bold"
-                aria-label="Next card"
+                aria-label="Next card (or press Right Arrow / J)"
+                title="Next (J / →)"
               >
                 <ChevronRight className="w-5 h-5 stroke-[2.5]" />
               </button>
@@ -95,7 +106,10 @@ export const StackedProjects: React.FC = () => {
           {projectsData.map((proj, idx) => (
             <button
               key={proj.id}
-              onClick={() => setCurrentIndex(idx)}
+              onClick={() => {
+                playCardFlipSound();
+                setCurrentIndex(idx);
+              }}
               className={`h-3 transition-all duration-200 border border-black ${
                 currentIndex === idx
                   ? 'w-10 bg-[#9810FA] border-white shadow-neo-white'
@@ -121,7 +135,10 @@ export const StackedProjects: React.FC = () => {
               <div
                 key={project.id}
                 onClick={() => {
-                  if (!isTop) setCurrentIndex(index);
+                  if (!isTop) {
+                    playCardFlipSound();
+                    setCurrentIndex(index);
+                  }
                 }}
                 style={{
                   transform: `translateY(${offset * 20}px) scale(${1 - offset * 0.04})`,
@@ -180,6 +197,7 @@ export const StackedProjects: React.FC = () => {
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
+                          playClickSound();
                           setSelectedProject(project);
                         }}
                         className="neo-btn inline-flex items-center gap-2 px-6 py-2.5 bg-[#9810FA] hover:bg-[#B04BFF] text-black text-xs sm:text-sm font-display font-black tracking-wider border-2 border-white shadow-neo-white"
@@ -193,7 +211,10 @@ export const StackedProjects: React.FC = () => {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            playClickSound();
+                          }}
                           className="neo-btn inline-flex items-center gap-2 px-4 py-2.5 bg-[#1E1A4D] hover:bg-[#282363] text-white border-2 border-[#3B3663] text-xs sm:text-sm font-mono font-bold shadow-neo-indigo"
                         >
                           <GithubIcon className="w-4 h-4" />
@@ -263,7 +284,10 @@ export const StackedProjects: React.FC = () => {
 
                 <div className="flex items-center gap-3 pt-4 border-t-2 border-white/10">
                   <button
-                    onClick={() => setSelectedProject(project)}
+                    onClick={() => {
+                      playClickSound();
+                      setSelectedProject(project);
+                    }}
                     className="neo-btn flex-1 py-3 bg-[#9810FA] hover:bg-[#B04BFF] text-black text-xs font-display font-black tracking-wider text-center border-2 border-white shadow-neo-white uppercase"
                   >
                     View Details
@@ -273,6 +297,7 @@ export const StackedProjects: React.FC = () => {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => playClickSound()}
                       className="neo-btn p-3 bg-[#121024] hover:bg-[#1E1A4D] text-white border-2 border-[#3B3663] shadow-neo-indigo"
                       aria-label="GitHub Repository"
                     >
@@ -293,7 +318,10 @@ export const StackedProjects: React.FC = () => {
             
             {/* Close Button */}
             <button
-              onClick={() => setSelectedProject(null)}
+              onClick={() => {
+                playClickSound();
+                setSelectedProject(null);
+              }}
               className="neo-btn absolute top-5 right-5 p-2 bg-[#9810FA] text-black hover:bg-[#B04BFF] border-2 border-white shadow-neo-white"
             >
               <X className="w-5 h-5 stroke-[2.5]" />
@@ -353,6 +381,7 @@ export const StackedProjects: React.FC = () => {
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => playClickSound()}
                     className="neo-btn inline-flex items-center gap-2 px-6 py-3 bg-[#9810FA] text-black text-xs sm:text-sm font-display font-black border-2 border-white shadow-neo-white uppercase"
                   >
                     <span>View Live Demo</span>
@@ -364,6 +393,7 @@ export const StackedProjects: React.FC = () => {
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => playClickSound()}
                     className="neo-btn inline-flex items-center gap-2 px-6 py-3 bg-[#1E1A4D] hover:bg-[#282363] text-white text-xs sm:text-sm font-mono font-bold border-2 border-[#3B3663] shadow-neo-indigo"
                   >
                     <GithubIcon className="w-4 h-4" />

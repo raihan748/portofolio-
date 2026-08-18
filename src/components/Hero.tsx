@@ -1,6 +1,8 @@
 import React from 'react';
-import { Sparkles, ArrowRight, Download, Terminal, Cpu, ShieldCheck, ChevronDown } from 'lucide-react';
+import { Sparkles, ArrowRight, Download, ChevronDown } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import { InteractiveTerminal } from './InteractiveTerminal';
+import { playClickSound } from '../utils/audio';
 
 interface HeroProps {
   onOpenCv: () => void;
@@ -13,7 +15,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCv }) => {
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#9810FA]/15 rounded-full blur-[140px] pointer-events-none -z-10 animate-pulse-glow" />
       <div className="absolute top-1/3 left-10 w-[350px] h-[350px] bg-[#1E1A4D]/40 rounded-full blur-[100px] pointer-events-none -z-10" />
 
-      <div className="max-w-6xl mx-auto w-full flex flex-col items-center text-center">
+      <div className="max-w-6xl mx-auto w-full flex flex-col items-center text-center z-10">
         
         {/* Neobrutalist Availability Badge */}
         <div className="inline-flex items-center gap-2.5 px-4 py-2 bg-[#121024] border-2 border-[#9810FA] shadow-neo-purple mb-8 animate-float">
@@ -48,6 +50,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCv }) => {
         <div className="flex flex-wrap items-center justify-center gap-5 mb-14">
           <a
             href="#projects"
+            onClick={() => playClickSound()}
             className="neo-btn group inline-flex items-center gap-3 px-8 py-4 bg-[#9810FA] hover:bg-[#B04BFF] text-black text-sm sm:text-base font-display font-black tracking-wider border-3 border-white shadow-neo-white"
           >
             <Sparkles className="w-5 h-5 text-black stroke-[2.5]" />
@@ -56,7 +59,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCv }) => {
           </a>
 
           <button
-            onClick={onOpenCv}
+            onClick={() => {
+              playClickSound();
+              onOpenCv();
+            }}
             className="neo-btn inline-flex items-center gap-2.5 px-8 py-4 bg-[#1E1A4D] hover:bg-[#282363] text-white text-sm sm:text-base font-mono font-black tracking-wider border-3 border-[#E5DBB2] shadow-neo-beige"
           >
             <Download className="w-4 h-4 text-[#E5DBB2] stroke-[2.5]" />
@@ -64,48 +70,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCv }) => {
           </button>
         </div>
 
-        {/* Neobrutalist Terminal Window Card */}
-        <div className="w-full max-w-3xl rounded-none border-3 border-[#9810FA] bg-[#0c0b16] p-4 sm:p-6 shadow-neo-card text-left relative overflow-hidden">
-          <div className="flex items-center justify-between pb-3 mb-4 border-b-2 border-[#27273A]">
-            <div className="flex items-center gap-2">
-              <div className="w-3.5 h-3.5 bg-red-500 border border-black"></div>
-              <div className="w-3.5 h-3.5 bg-yellow-500 border border-black"></div>
-              <div className="w-3.5 h-3.5 bg-green-500 border border-black"></div>
-              <span className="ml-2 font-mono text-xs font-bold text-zinc-300 flex items-center gap-1.5">
-                <Terminal className="w-4 h-4 text-[#9810FA]" />
-                raihan@dev-node:~
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 font-mono text-[11px] font-bold bg-[#9810FA] text-black border border-white">
-                <Cpu className="w-3.5 h-3.5" /> Node v24.14
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 font-mono text-[11px] font-bold bg-emerald-400 text-black border border-white">
-                <ShieldCheck className="w-3.5 h-3.5" /> Ready
-              </span>
-            </div>
-          </div>
-
-          <div className="font-mono text-xs sm:text-sm text-zinc-200 space-y-2 overflow-x-auto">
-            <div className="flex items-center gap-2 text-zinc-400">
-              <span className="text-[#9810FA] font-black text-base">❯</span>
-              <span className="font-bold text-white">cat profile.config.json</span>
-            </div>
-            <p className="text-zinc-300">
-              <span className="text-[#9810FA] font-bold">"stack"</span>: [<span className="text-[#E5DBB2]">"TypeScript"</span>, <span className="text-[#E5DBB2]">"React"</span>, <span className="text-[#E5DBB2]">"Node.js"</span>, <span className="text-[#E5DBB2]">"Agentic AI"</span>, <span className="text-[#E5DBB2]">"TailwindCSS"</span>],
-            </p>
-            <p className="text-zinc-300">
-              <span className="text-[#9810FA] font-bold">"focus"</span>: <span className="text-emerald-400 font-semibold">"High-velocity shipping, autonomous LLM tooling & scalable web architectures"</span>,
-            </p>
-            <p className="text-zinc-300">
-              <span className="text-[#9810FA] font-bold">"openForWork"</span>: <span className="text-cyan-300 font-black">true</span>
-            </p>
-          </div>
-        </div>
+        {/* Fully Working Interactive Terminal */}
+        <InteractiveTerminal />
 
         {/* Scroll Indicator */}
         <a
           href="#about"
+          onClick={() => playClickSound()}
           className="mt-12 inline-flex flex-col items-center gap-1.5 text-zinc-400 hover:text-[#9810FA] transition-colors neo-btn"
           aria-label="Scroll down"
         >
