@@ -4,41 +4,46 @@ import confetti from 'canvas-confetti';
 import { initialStickyNotes } from '../data/portfolioData';
 import { StickyNote } from '../data/types';
 
-const colorStyles: Record<string, { bg: string; border: string; text: string; pin: string; badge: string }> = {
+const colorStyles: Record<string, { bg: string; border: string; text: string; pin: string; badge: string; shadow: string }> = {
   violet: {
-    bg: 'bg-[#1e1035]',
-    border: 'border-[#9810FA]/50',
-    text: 'text-violet-100',
-    pin: 'text-[#9810FA]',
-    badge: 'bg-[#9810FA]/20 text-[#9810FA]',
+    bg: 'bg-[#9810FA]',
+    border: 'border-white',
+    text: 'text-black font-semibold',
+    pin: 'text-white',
+    badge: 'bg-black text-white border border-white',
+    shadow: 'shadow-neo-white',
   },
   yellow: {
-    bg: 'bg-[#292414]',
-    border: 'border-amber-400/50',
-    text: 'text-amber-100',
-    pin: 'text-amber-400',
-    badge: 'bg-amber-400/20 text-amber-300',
+    bg: 'bg-[#FBBF24]',
+    border: 'border-white',
+    text: 'text-black font-semibold',
+    pin: 'text-black',
+    badge: 'bg-black text-amber-300 border border-white',
+    shadow: 'shadow-neo-white',
   },
   emerald: {
-    bg: 'bg-[#0f291e]',
-    border: 'border-emerald-500/50',
-    text: 'text-emerald-100',
-    pin: 'text-emerald-400',
-    badge: 'bg-emerald-500/20 text-emerald-300',
+    bg: 'bg-[#34D399]',
+    border: 'border-white',
+    text: 'text-black font-semibold',
+    pin: 'text-black',
+    badge: 'bg-black text-emerald-300 border border-white',
+    shadow: 'shadow-neo-white',
   },
   cyan: {
-    bg: 'bg-[#0e2538]',
-    border: 'border-cyan-400/50',
-    text: 'text-cyan-100',
-    pin: 'text-cyan-400',
-    badge: 'bg-cyan-400/20 text-cyan-300',
+    bg: 'bg-[#38BDF8]',
+    border: 'border-white',
+    text: 'text-black font-semibold',
+    pin: 'text-black',
+    badge: 'bg-black text-cyan-300 border border-white',
+    shadow: 'shadow-neo-white',
   },
   amber: {
-    bg: 'bg-[#2b1b14]',
-    border: 'border-orange-400/50',
-    text: 'text-orange-100',
-    pin: 'text-orange-400',
-    badge: 'bg-orange-400/20 text-orange-300',
+    bg: 'bg-[#FB923C]',
+    border: 'border-white',
+    text: 'text-black font-semibold',
+    pin: 'text-black',
+    badge: 'bg-black text-orange-200 border border-white',
+    shadow: 'shadow-neo-white',
   },
 };
 
@@ -80,7 +85,7 @@ export const StickyNoteWall: React.FC = () => {
     saveNotes(updated);
 
     confetti({
-      particleCount: 30,
+      particleCount: 35,
       spread: 60,
       origin: { y: 0.8 },
       colors: ['#9810FA', '#E5DBB2', '#38BDF8'],
@@ -127,17 +132,18 @@ export const StickyNoteWall: React.FC = () => {
       <div className="absolute top-1/2 right-1/4 w-[600px] h-[600px] bg-[#9810FA]/10 rounded-full blur-[150px] pointer-events-none -z-10" />
 
       {/* Header */}
-      <div className="flex items-center gap-2 mb-3">
-        <span className="font-mono text-xs font-bold text-[#9810FA] tracking-widest uppercase">// 05. SOCIAL PROOF & COMMUNITY</span>
-        <div className="h-px w-16 bg-[#9810FA]/40"></div>
+      <div className="flex items-center gap-3 mb-4">
+        <span className="px-3 py-1 font-mono text-xs font-black bg-[#9810FA] text-black border-2 border-white uppercase tracking-widest shadow-neo-white">
+          // 05. SOCIAL PROOF & COMMUNITY
+        </span>
       </div>
 
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
         <div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white uppercase leading-tight">
-            STICKY NOTE <span className="text-[#9810FA]">WALL</span>.
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-white uppercase leading-tight">
+            STICKY NOTE <span className="text-black bg-[#FBBF24] px-3 py-0.5 border-2 border-white shadow-neo-white">WALL</span>.
           </h2>
-          <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-xl">
+          <p className="text-zinc-300 font-mono text-sm sm:text-base mt-3 max-w-xl">
             Live words, peer reviews, and thoughts pinned by visitors & collaborators. Leave your mark!
           </p>
         </div>
@@ -145,10 +151,10 @@ export const StickyNoteWall: React.FC = () => {
         {/* Add Note Button */}
         <button
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#9810FA] hover:bg-[#a825ff] text-white text-xs sm:text-sm font-bold glow-primary transition-all duration-200 hover:scale-105 active:scale-95 self-start md:self-auto"
+          className="neo-btn inline-flex items-center gap-2 px-6 py-3.5 bg-[#9810FA] hover:bg-[#B04BFF] text-black text-xs sm:text-sm font-display font-black tracking-wider border-3 border-white shadow-neo-white uppercase self-start md:self-auto"
         >
-          <MessageSquarePlus className="w-4 h-4" />
-          <span>Pin a Note on Wall</span>
+          <MessageSquarePlus className="w-4 h-4 stroke-[2.5]" />
+          <span>PIN A NOTE ON WALL</span>
         </button>
       </div>
 
@@ -162,26 +168,26 @@ export const StickyNoteWall: React.FC = () => {
             <div
               key={note.id}
               style={{ transform: `rotate(${note.rotation}deg)` }}
-              className={`sticky-note relative p-6 rounded-2xl border ${style.bg} ${style.border} shadow-lg backdrop-blur-sm flex flex-col justify-between min-h-[220px] transition-all`}
+              className={`sticky-note-neo relative p-6 border-3 ${style.bg} ${style.border} ${style.shadow} flex flex-col justify-between min-h-[220px]`}
             >
               {/* Pushpin Top Center */}
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
-                <Pin className={`w-6 h-6 ${style.pin} fill-current drop-shadow-md`} />
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20">
+                <Pin className={`w-7 h-7 ${style.pin} fill-current drop-shadow-md stroke-[2.5]`} />
               </div>
 
               <div>
                 {/* Note Author Header */}
                 <div className="flex items-center justify-between gap-3 mb-4 pt-1">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-black/40 border border-white/20 flex items-center justify-center font-mono text-xs font-bold text-white">
+                    <div className="w-8 h-8 bg-black text-white border-2 border-white flex items-center justify-center font-mono text-xs font-black">
                       {note.avatar}
                     </div>
                     <div>
-                      <div className="text-sm font-bold text-white font-mono">{note.author}</div>
-                      <div className="text-[11px] text-zinc-400 font-sans">{note.role}</div>
+                      <div className="text-sm font-black text-black font-display uppercase">{note.author}</div>
+                      <div className="text-[11px] text-black/80 font-mono font-bold">{note.role}</div>
                     </div>
                   </div>
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono ${style.badge}`}>
+                  <span className={`px-2 py-0.5 text-[10px] font-mono font-black ${style.badge}`}>
                     {note.date}
                   </span>
                 </div>
@@ -193,20 +199,20 @@ export const StickyNoteWall: React.FC = () => {
               </div>
 
               {/* Bottom Actions (Likes) */}
-              <div className="flex items-center justify-between pt-4 mt-4 border-t border-white/10">
-                <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
-                  VERIFIED NOTE
+              <div className="flex items-center justify-between pt-4 mt-4 border-t-2 border-black/20">
+                <span className="text-[10px] font-mono font-black text-black uppercase tracking-wider">
+                  [ VERIFIED NOTE ]
                 </span>
 
                 <button
                   onClick={() => handleLike(note.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono transition-all ${
+                  className={`neo-btn flex items-center gap-1.5 px-3 py-1 text-xs font-mono font-black border-2 border-black ${
                     isLiked
-                      ? 'bg-red-500/20 text-red-400 border border-red-500/40'
-                      : 'bg-black/30 hover:bg-black/60 text-zinc-300 hover:text-white border border-white/10'
+                      ? 'bg-black text-red-400'
+                      : 'bg-white text-black hover:bg-black hover:text-white'
                   }`}
                 >
-                  <Heart className={`w-3.5 h-3.5 ${isLiked ? 'fill-red-500 text-red-500' : ''}`} />
+                  <Heart className={`w-3.5 h-3.5 stroke-[2.5] ${isLiked ? 'fill-red-500 text-red-500' : ''}`} />
                   <span>{note.likes}</span>
                 </button>
               </div>
@@ -217,28 +223,28 @@ export const StickyNoteWall: React.FC = () => {
 
       {/* PIN A NOTE MODAL */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="relative w-full max-w-lg rounded-3xl bg-[#0c0b16] border border-[#9810FA] p-6 sm:p-8 shadow-[0_0_50px_rgba(152,16,250,0.35)]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-150">
+          <div className="relative w-full max-w-lg bg-[#0c0b16] border-3 border-white p-6 sm:p-8 shadow-neo-card-purple">
             
             <button
               onClick={() => setIsModalOpen(false)}
-              className="absolute top-5 right-5 p-2 rounded-full bg-[#1E1A4D] text-zinc-300 hover:text-white border border-[#3B3663]"
+              className="neo-btn absolute top-5 right-5 p-2 bg-[#9810FA] text-black hover:bg-[#B04BFF] border-2 border-white shadow-neo-white"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4 stroke-[2.5]" />
             </button>
 
             <div className="flex items-center gap-2 mb-2">
-              <Sparkles className="w-4 h-4 text-[#9810FA]" />
-              <h3 className="text-xl font-bold text-white font-mono uppercase">Pin a Note for Raihan</h3>
+              <Sparkles className="w-4 h-4 text-[#9810FA] stroke-[2.5]" />
+              <h3 className="text-xl font-black text-white font-display uppercase tracking-wide">PIN A NOTE FOR RAIHAN</h3>
             </div>
-            <p className="text-zinc-400 text-xs sm:text-sm mb-6">
+            <p className="text-zinc-300 font-mono text-xs sm:text-sm mb-6">
               Write feedback, a recommendation, or just say hi. Your note will appear immediately on the wall!
             </p>
 
             <form onSubmit={handleAddNote} className="space-y-4">
               <div>
-                <label className="block text-xs font-mono font-medium text-zinc-300 mb-1">
-                  Your Name *
+                <label className="block text-xs font-mono font-bold text-white mb-1 uppercase">
+                  YOUR NAME *
                 </label>
                 <input
                   type="text"
@@ -246,26 +252,26 @@ export const StickyNoteWall: React.FC = () => {
                   placeholder="e.g. Alex Morgan"
                   value={author}
                   onChange={(e) => setAuthor(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#121024] border border-[#27273A] text-white text-sm focus:outline-none focus:border-[#9810FA] transition-colors"
+                  className="w-full px-4 py-2.5 bg-[#121024] border-2 border-white text-white font-mono text-sm focus:outline-none focus:bg-[#1E1A4D] transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-medium text-zinc-300 mb-1">
-                  Your Role / Company
+                <label className="block text-xs font-mono font-bold text-white mb-1 uppercase">
+                  YOUR ROLE / COMPANY
                 </label>
                 <input
                   type="text"
                   placeholder="e.g. Tech Lead @ Startup"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#121024] border border-[#27273A] text-white text-sm focus:outline-none focus:border-[#9810FA] transition-colors"
+                  className="w-full px-4 py-2.5 bg-[#121024] border-2 border-white text-white font-mono text-sm focus:outline-none focus:bg-[#1E1A4D] transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-medium text-zinc-300 mb-1">
-                  Your Message *
+                <label className="block text-xs font-mono font-bold text-white mb-1 uppercase">
+                  YOUR MESSAGE *
                 </label>
                 <textarea
                   required
@@ -273,33 +279,33 @@ export const StickyNoteWall: React.FC = () => {
                   placeholder="Share your thoughts about Raihan's work or leave a shoutout..."
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#121024] border border-[#27273A] text-white text-sm focus:outline-none focus:border-[#9810FA] transition-colors resize-none"
+                  className="w-full px-4 py-2.5 bg-[#121024] border-2 border-white text-white font-mono text-sm focus:outline-none focus:bg-[#1E1A4D] transition-colors resize-none"
                 />
               </div>
 
               {/* Color Scheme Picker */}
               <div>
-                <label className="block text-xs font-mono font-medium text-zinc-300 mb-2">
-                  Select Sticky Note Color
+                <label className="block text-xs font-mono font-bold text-white mb-2 uppercase">
+                  SELECT STICKY NOTE COLOR
                 </label>
                 <div className="flex items-center gap-3">
-                  {(['violet', 'cyan', 'emerald', 'yellow', 'amber'] as const).map((c) => (
+                  {(['violet', 'yellow', 'emerald', 'cyan', 'amber'] as const).map((c) => (
                     <button
                       key={c}
                       type="button"
                       onClick={() => setColorScheme(c)}
-                      className={`w-7 h-7 rounded-full border-2 transition-transform ${
-                        colorScheme === c ? 'scale-125 ring-2 ring-[#9810FA]' : 'opacity-70 hover:opacity-100'
+                      className={`w-8 h-8 border-2 border-white transition-transform ${
+                        colorScheme === c ? 'scale-125 shadow-neo-white ring-2 ring-white' : 'opacity-70 hover:opacity-100'
                       } ${
                         c === 'violet'
-                          ? 'bg-[#9810FA] border-white/40'
+                          ? 'bg-[#9810FA]'
                           : c === 'cyan'
-                          ? 'bg-cyan-400 border-white/40'
+                          ? 'bg-[#38BDF8]'
                           : c === 'emerald'
-                          ? 'bg-emerald-400 border-white/40'
+                          ? 'bg-[#34D399]'
                           : c === 'yellow'
-                          ? 'bg-yellow-400 border-white/40'
-                          : 'bg-orange-400 border-white/40'
+                          ? 'bg-[#FBBF24]'
+                          : 'bg-[#FB923C]'
                       }`}
                     />
                   ))}
@@ -310,16 +316,16 @@ export const StickyNoteWall: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-5 py-2.5 rounded-full bg-[#121024] text-zinc-300 hover:text-white border border-[#27273A] text-xs font-semibold"
+                  className="neo-btn px-5 py-2.5 bg-[#121024] text-white border-2 border-[#3B3663] text-xs font-mono font-bold"
                 >
-                  Cancel
+                  CANCEL
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#9810FA] hover:bg-[#a825ff] text-white text-xs font-bold glow-primary"
+                  className="neo-btn inline-flex items-center gap-2 px-6 py-2.5 bg-[#9810FA] text-black text-xs font-display font-black border-2 border-white shadow-neo-white uppercase"
                 >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>Pin Note Now</span>
+                  <Send className="w-3.5 h-3.5 stroke-[2.5]" />
+                  <span>PIN NOTE NOW</span>
                 </button>
               </div>
             </form>

@@ -6,93 +6,67 @@
   color-scheme: dark;
 }
 
-/* Custom Futuristic Scrollbar */
+/* Custom Neobrutalist Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #050508;
+  background: #000000;
+  border-left: 2px solid #1E1A4D;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E1A4D;
-  border-radius: 4px;
-  border: 1px solid rgba(152, 16, 250, 0.3);
+  background: #9810FA;
+  border: 2px solid #000000;
+  border-radius: 0px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9810FA;
+  background: #B04BFF;
 }
 
-/* Background Gradients & Glow Utilities */
+/* Neobrutalist Grid Background */
 .bg-grid-pattern {
-  background-size: 40px 40px;
+  background-size: 36px 36px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
 .bg-radial-hero {
-  background: radial-gradient(circle at 50% 20%, rgba(152, 16, 250, 0.18) 0%, rgba(30, 26, 77, 0.25) 45%, transparent 70%);
+  background: radial-gradient(circle at 50% 25%, rgba(152, 16, 250, 0.22) 0%, rgba(30, 26, 77, 0.35) 50%, transparent 80%);
 }
 
-.bg-radial-purple {
-  background: radial-gradient(circle at center, rgba(152, 16, 250, 0.15) 0%, transparent 60%);
+/* Neobrutalism Interactive Button Press */
+.neo-btn {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.neo-btn:hover {
+  transform: translate(-2px, -2px);
+}
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px currentColor !important;
 }
 
-.text-gradient-purple {
-  background: linear-gradient(135deg, #FFFFFF 0%, #E5DBB2 45%, #9810FA 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Neobrutalist Card Hover */
+.neo-card-hover {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.neo-card-hover:hover {
+  transform: translate(-3px, -3px);
 }
 
-.text-gradient-white {
-  background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Sticky Note Tilt Transitions in Neobrutalism */
+.sticky-note-neo {
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-
-/* Glow Shadows */
-.glow-primary {
-  box-shadow: 0 0 25px rgba(152, 16, 250, 0.45), 0 0 50px rgba(152, 16, 250, 0.2);
-}
-
-.glow-primary-hover:hover {
-  box-shadow: 0 0 35px rgba(152, 16, 250, 0.65), 0 0 70px rgba(152, 16, 250, 0.35);
-}
-
-.glow-card {
-  box-shadow: 0 4px 20px -2px rgba(30, 26, 77, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-}
-
-.glow-card:hover {
-  box-shadow: 0 8px 30px rgba(152, 16, 250, 0.25), inset 0 0 0 1px rgba(152, 16, 250, 0.4);
-}
-
-/* Sticky Note Tilt Transitions */
-.sticky-note {
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.sticky-note:hover {
-  transform: translateY(-8px) scale(1.03) rotate(0deg) !important;
+.sticky-note-neo:hover {
+  transform: translateY(-6px) scale(1.02) rotate(0deg) !important;
   z-index: 30 !important;
 }
 
-/* Glassmorphism */
-.glass-panel {
-  background: rgba(12, 11, 22, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-nav {
-  background: rgba(5, 5, 8, 0.85);
+/* Neobrutalist Glass / Surface Panels */
+.neo-glass {
+  background: rgba(12, 11, 22, 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-/* Deck of cards animation */
-.deck-card {
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, box-shadow 0.4s ease;
 }

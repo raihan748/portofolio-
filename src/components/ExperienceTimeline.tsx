@@ -9,80 +9,81 @@ export const ExperienceTimeline: React.FC = () => {
       <div className="absolute top-1/2 left-10 w-96 h-96 bg-[#1E1A4D]/25 rounded-full blur-[130px] pointer-events-none -z-10" />
 
       {/* Eyebrow & Title */}
-      <div className="flex items-center gap-2 mb-3">
-        <span className="font-mono text-xs font-bold text-[#9810FA] tracking-widest uppercase">// 04. EXPERIENCE & JOURNEY</span>
-        <div className="h-px w-16 bg-[#9810FA]/40"></div>
+      <div className="flex items-center gap-3 mb-4">
+        <span className="px-3 py-1 font-mono text-xs font-black bg-[#9810FA] text-black border-2 border-white uppercase tracking-widest shadow-neo-white">
+          // 04. EXPERIENCE & JOURNEY
+        </span>
       </div>
 
       <div className="mb-14">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white uppercase leading-tight">
-          CHRONICLES OF <span className="text-[#9810FA]">GROWTH</span> & CRAFT.
+        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-white uppercase leading-tight">
+          CHRONICLES OF <span className="text-[#9810FA] underline decoration-4 underline-offset-8">GROWTH</span> & CRAFT.
         </h2>
-        <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-xl">
+        <p className="text-zinc-300 font-mono text-sm sm:text-base mt-3 max-w-xl">
           Key milestones across software engineering, AI acceleration, and system building.
         </p>
       </div>
 
-      {/* Vertical Timeline Tree */}
-      <div className="relative pl-6 sm:pl-10 md:pl-12 border-l-2 border-[#27273A] space-y-12 ml-2 sm:ml-4">
+      {/* Vertical Neobrutalist Timeline Tree */}
+      <div className="relative pl-6 sm:pl-10 md:pl-12 border-l-4 border-[#9810FA] space-y-12 ml-2 sm:ml-4">
         {timelineData.map((item) => {
           const isWork = item.type === 'Work';
           return (
             <div key={item.id} className="relative group">
-              {/* Glowing Node on Timeline Axis */}
-              <div className="absolute -left-[31px] sm:-left-[47px] md:-left-[55px] top-1.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#0c0b16] border-2 border-[#9810FA] flex items-center justify-center shadow-violet-glow group-hover:scale-125 transition-transform duration-300">
+              {/* Neobrutalist Node on Timeline Axis */}
+              <div className="absolute -left-[35px] sm:-left-[51px] md:-left-[59px] top-1.5 w-8 h-8 sm:w-9 sm:h-9 bg-[#9810FA] border-2 border-white flex items-center justify-center shadow-neo-white">
                 {isWork ? (
-                  <Briefcase className="w-3.5 h-3.5 text-[#9810FA]" />
+                  <Briefcase className="w-4 h-4 text-black stroke-[2.5]" />
                 ) : (
-                  <GraduationCap className="w-3.5 h-3.5 text-[#E5DBB2]" />
+                  <GraduationCap className="w-4 h-4 text-black stroke-[2.5]" />
                 )}
               </div>
 
               {/* Timeline Card */}
-              <div className="p-6 sm:p-8 rounded-3xl bg-[#0c0b16] border border-[#27273A] group-hover:border-[#9810FA]/60 group-hover:bg-[#121024] transition-all duration-300 glow-card">
+              <div className="neo-card-hover p-6 sm:p-8 bg-[#0c0b16] border-3 border-white shadow-neo-white">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#1E1A4D] text-[#E5DBB2] border border-[#3B3663]">
-                      <Calendar className="w-3 h-3" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-mono font-black bg-[#1E1A4D] text-[#E5DBB2] border-2 border-[#E5DBB2]">
+                      <Calendar className="w-3.5 h-3.5 stroke-[2.5]" />
                       {item.period}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-mono text-zinc-400">
-                      <MapPin className="w-3 h-3 text-[#9810FA]" />
+                    <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-zinc-300">
+                      <MapPin className="w-3.5 h-3.5 text-[#9810FA]" />
                       {item.location}
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
-                    {item.type}
+                  <span className="text-xs font-mono font-black uppercase tracking-widest text-[#9810FA] bg-black px-2 py-0.5 border border-[#9810FA]">
+                    [{item.type}]
                   </span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight mb-1">
+                <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-black text-white uppercase tracking-tight mb-1">
                   {item.role}
                 </h3>
-                <div className="text-sm font-semibold text-[#9810FA] font-mono mb-4">
+                <div className="text-sm font-black text-[#9810FA] font-mono mb-4">
                   @ {item.organization}
                 </div>
 
-                <p className="text-zinc-300 text-sm sm:text-base leading-relaxed mb-5">
+                <p className="text-zinc-300 font-sans text-sm sm:text-base leading-relaxed mb-5">
                   {item.description}
                 </p>
 
                 {/* Highlights */}
                 <div className="space-y-2 mb-6">
                   {item.highlights.map((high, hIdx) => (
-                    <div key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
-                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>{high}</span>
+                    <div key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-200">
+                      <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5 stroke-[2.5]" />
+                      <span className="font-mono">{high}</span>
                     </div>
                   ))}
                 </div>
 
                 {/* Skills used */}
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                <div className="flex flex-wrap gap-2 pt-4 border-t-2 border-white/10">
                   {item.skills.map((skill, sIdx) => (
                     <span
                       key={sIdx}
-                      className="px-2.5 py-0.5 rounded-md text-xs font-mono bg-[#1E1A4D]/50 text-zinc-300 border border-[#3B3663]"
+                      className="px-2.5 py-1 text-xs font-mono font-bold bg-[#1E1A4D] text-white border border-[#3B3663]"
                     >
                       {skill}
                     </span>

@@ -13,18 +13,18 @@ export const MarqueeBanner: React.FC = () => {
   ];
 
   return (
-    <div className="relative w-full py-4 bg-[#121024] border-y border-[#27273A] overflow-hidden">
+    <div className="relative w-full py-4 bg-[#9810FA] text-black border-y-3 border-white overflow-hidden shadow-[0_6px_0_0_#1E1A4D]">
       <div className="flex whitespace-nowrap animate-marquee">
         {[...items, ...items, ...items].map((item, idx) => {
           const Icon = item.icon;
           return (
             <div
               key={idx}
-              className="inline-flex items-center gap-3 mx-6 text-xs sm:text-sm font-mono font-bold tracking-wider text-zinc-300 uppercase"
+              className="inline-flex items-center gap-3 mx-6 text-sm sm:text-base font-display font-black tracking-wider text-black uppercase"
             >
-              <Icon className="w-4 h-4 text-[#9810FA]" />
+              <Icon className="w-5 h-5 text-black stroke-[2.5]" />
               <span className="hover:text-white transition-colors">{item.text}</span>
-              <span className="text-zinc-600 ml-4 font-normal">✦</span>
+              <span className="text-black font-mono font-black ml-4">✦</span>
             </div>
           );
         })}

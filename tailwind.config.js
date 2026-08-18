@@ -11,17 +11,17 @@ export default {
           DEFAULT: '#050508',
           dark: '#000000',
           card: '#0c0b16',
-          elevated: '#121024',
+          elevated: '#141226',
         },
         violet: {
           electric: '#9810FA',
-          glow: '#A855F7',
+          glow: '#B04BFF',
           deep: '#6B21A8',
         },
         indigo: {
           deep: '#1E1A4D',
           dark: '#141133',
-          border: '#2E2868',
+          border: '#3B3663',
         },
         accent: {
           beige: '#E5DBB2',
@@ -31,20 +31,31 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'Roboto', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['Plus Jakarta Sans', 'Space Grotesk', 'sans-serif'],
+        display: ['Syne', 'Space Grotesk', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Space Mono', 'monospace'],
       },
       boxShadow: {
-        'violet-glow': '0 0 30px -5px rgba(152, 16, 250, 0.5)',
-        'violet-glow-lg': '0 0 50px -5px rgba(152, 16, 250, 0.65)',
-        'indigo-deep': '0 10px 30px -10px rgba(30, 26, 77, 0.8)',
-        'card-stacked': '0 -10px 25px -5px rgba(0, 0, 0, 0.7)',
+        'neo-purple': '4px 4px 0px 0px #9810FA',
+        'neo-purple-lg': '6px 6px 0px 0px #9810FA',
+        'neo-white': '4px 4px 0px 0px #FFFFFF',
+        'neo-beige': '4px 4px 0px 0px #E5DBB2',
+        'neo-indigo': '4px 4px 0px 0px #1E1A4D',
+        'neo-emerald': '4px 4px 0px 0px #34D399',
+        'neo-cyan': '4px 4px 0px 0px #38BDF8',
+        'neo-card': '6px 6px 0px 0px #1E1A4D',
+        'neo-card-purple': '6px 6px 0px 0px #9810FA',
+        'violet-glow': '0 0 25px rgba(152, 16, 250, 0.45)',
+      },
+      borderWidth: {
+        '2.5': '2.5px',
+        '3': '3px',
       },
       animation: {
-        'marquee': 'marquee 25s linear infinite',
-        'marquee-reverse': 'marquee-reverse 25s linear infinite',
+        'marquee': 'marquee 22s linear infinite',
+        'marquee-reverse': 'marquee-reverse 22s linear infinite',
         'pulse-glow': 'pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 6s ease-in-out infinite',
+        'float': 'float 5s ease-in-out infinite',
       },
       keyframes: {
         marquee: {
@@ -61,7 +72,7 @@ export default {
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
+          '50%': { transform: 'translateY(-8px)' },
         },
       }
     },
